@@ -1,0 +1,19 @@
+# robots.txt for Expense Splitter
+# GitHub Pages deployment
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://lythanhtung-github.github.io/tinh-tien-nhom/sitemap.xml
+
+# Disallow private/admin paths (not applicable for static site but good practice)
+Disallow: /assets/fonts/
+Disallow: /docs/
+Disallow: /.github/
+
+# Crawl-delay for polite crawling
+Crawl-delay: 10
+
+# Host
+Host: https://lythanhtung-github.github.io/tinh-tien-nhom

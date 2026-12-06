@@ -1,0 +1,36 @@
+{
+  "name": "expense-splitter",
+  "version": "1.0.0",
+  "description": "Expense Splitter - Chia Tiền Nhóm (Gen Z Pop Style)",
+  "main": "index.html",
+  "scripts": {
+    "optimize": "node optimize.js",
+    "serve": "python -m http.server 8000",
+    "serve:node": "npx http-server -p 8000",
+    "validate": "node validate.js"
+  },
+  "keywords": [
+    "expense",
+    "splitter",
+    "finance",
+    "pwa",
+    "offline-first",
+    "gen-z",
+    "vanilla-js"
+  ],
+  "author": "lythanhtung-github",
+  "license": "MIT",
+  "devDependencies": {
+    "cssnano": "^7.0.0",
+    "postcss": "^8.4.0",
+    "terser": "^5.30.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}
