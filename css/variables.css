@@ -1,0 +1,284 @@
+/* ============================================
+   EXPENSE SPLITTER - GEN Z POP DESIGN SYSTEM
+   CSS Variables (Design Tokens)
+   ============================================ */
+
+/* ===== COLOR SYSTEM - GEN Z POP ===== */
+:root {
+  /* ---- GRADIENTS (Primary Visual Identity) ---- */
+  /* Primary brand gradient - Violet → Pink → Cyan */
+  --gradient-primary: linear-gradient(135deg, #7C3AED 0%, #EC4899 50%, #06B6D4 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #6D28D9 0%, #DB2777 50%, #0891B2 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(124,58,237,0.1) 0%, rgba(236,72,153,0.1) 50%, rgba(6,182,212,0.1) 100%);
+  
+  /* Semantic gradients */
+  --gradient-success: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+  --gradient-success-hover: linear-gradient(135deg, #059669 0%, #0891B2 100%);
+  --gradient-warning: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+  --gradient-warning-hover: linear-gradient(135deg, #D97706 0%, #EA580C 100%);
+  --gradient-danger: linear-gradient(135deg, #EF4444 0%, #EC4899 100%);
+  --gradient-danger-hover: linear-gradient(135deg, #DC2626 0%, #DB2777 100%);
+  --gradient-neutral: linear-gradient(135deg, #64748B 0%, #94A3B8 100%);
+  
+  /* Surface gradients (cards, modals) */
+  --gradient-surface: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%);
+  --gradient-surface-hover: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.06) 100%);
+  --gradient-surface-strong: linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.08) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  --gradient-glass-border: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.08) 100%);
+  
+  /* Background - Dark base with subtle radial patterns */
+  --color-bg: #0A0A0F;
+  --color-bg-secondary: #12121A;
+  --color-bg-tertiary: #1A1A2E;
+  --color-bg-pattern: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,58,237,0.15), transparent),
+                      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(236,72,153,0.1), transparent),
+                      radial-gradient(ellipse 50% 30% at 0% 0%, rgba(6,182,212,0.08), transparent);
+
+  /* ---- SEMANTIC COLORS (Solid fallbacks) ---- */
+  --color-primary: #7C3AED;        /* Violet 600 */
+  --color-primary-hover: #6D28D9;  /* Violet 700 */
+  --color-primary-light: rgba(124,58,237,0.15);
+  --color-primary-glow: rgba(124,58,237,0.4);
+  
+  --color-pink: #EC4899;           /* Pink 500 */
+  --color-pink-light: rgba(236,72,153,0.15);
+  --color-pink-glow: rgba(236,72,153,0.4);
+  
+  --color-cyan: #06B6D4;           /* Cyan 500 */
+  --color-cyan-light: rgba(6,182,212,0.15);
+  --color-cyan-glow: rgba(6,182,212,0.4);
+  
+  --color-success: #10B981;        /* Emerald 500 */
+  --color-success-light: rgba(16,185,129,0.15);
+  --color-success-glow: rgba(16,185,129,0.4);
+  
+  --color-warning: #F59E0B;        /* Amber 500 */
+  --color-warning-light: rgba(245,158,11,0.15);
+  --color-warning-glow: rgba(245,158,11,0.4);
+  
+  --color-danger: #EF4444;         /* Red 500 */
+  --color-danger-light: rgba(239,68,68,0.15);
+  --color-danger-glow: rgba(239,68,68,0.4);
+  
+  /* ---- NEUTRAL (Dark mode base) ---- */
+  --color-surface: rgba(255,255,255,0.06);
+  --color-surface-hover: rgba(255,255,255,0.1);
+  --color-surface-strong: rgba(255,255,255,0.14);
+  --color-card: rgba(255,255,255,0.05);
+  --color-card-hover: rgba(255,255,255,0.08);
+  --color-card-border: rgba(255,255,255,0.08);
+  --color-card-border-hover: rgba(255,255,255,0.15);
+  
+  --color-border: rgba(255,255,255,0.06);
+  --color-border-hover: rgba(255,255,255,0.12);
+  --color-border-strong: rgba(255,255,255,0.2);
+  
+  --color-text: #F8FAFC;           /* Slate 50 */
+  --color-text-secondary: #94A3B8; /* Slate 400 */
+  --color-text-muted: #64748B;     /* Slate 500 */
+  --color-text-inverse: #0A0A0F;
+  --color-placeholder: #475569;    /* Slate 600 */
+  
+  /* ---- MEMBER COLOR PALETTE (10 distinct gradients) ---- */
+  --member-color-1: #7C3AED;  /* Violet */
+  --member-color-2: #EC4899;  /* Pink */
+  --member-color-3: #06B6D4;  /* Cyan */
+  --member-color-4: #F59E0B;  /* Amber */
+  --member-color-5: #10B981;  /* Emerald */
+  --member-color-6: #EF4444;  /* Red */
+  --member-color-7: #8B5CF6;  /* Purple */
+  --member-color-8: #F97316;  /* Orange */
+  --member-color-9: #EAB308;  /* Yellow */
+  --member-color-10: #14B8A6; /* Teal */
+  
+  /* Member gradient versions for avatars/borders */
+  --member-gradient-1: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+  --member-gradient-2: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);
+  --member-gradient-3: linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%);
+  --member-gradient-4: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  --member-gradient-5: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  --member-gradient-6: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+  --member-gradient-7: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  --member-gradient-8: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+  --member-gradient-9: linear-gradient(135deg, #EAB308 0%, #FACC15 100%);
+  --member-gradient-10: linear-gradient(135deg, #14B8A6 0%, #2DD4BF 100%);
+  
+  /* Category gradients */
+  --category-food: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+  --category-transport: linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%);
+  --category-entertainment: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+  --category-shopping: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);
+  --category-bills: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+  --category-other: linear-gradient(135deg, #64748B 0%, #94A3B8 100%);
+}
+
+/* ===== LIGHT MODE OVERRIDE (Optional) ===== */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="light"] {
+    --color-bg: #FDFBFF;
+    --color-bg-secondary: #FAF5FF;
+    --color-bg-tertiary: #F3E8FF;
+    --color-bg-pattern: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,58,237,0.08), transparent),
+                        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(236,72,153,0.05), transparent);
+    
+    --color-surface: rgba(255,255,255,0.9);
+    --color-surface-hover: rgba(255,255,255,1);
+    --color-surface-strong: #FFFFFF;
+    --color-card: #FFFFFF;
+    --color-card-hover: #FAFAFA;
+    --color-card-border: rgba(124,58,237,0.12);
+    --color-card-border-hover: rgba(124,58,237,0.2);
+    
+    --color-border: rgba(124,58,237,0.08);
+    --color-border-hover: rgba(124,58,237,0.15);
+    --color-border-strong: rgba(124,58,237,0.25);
+    
+    --color-text: #1E1B26;
+    --color-text-secondary: #7C3AED;
+    --color-text-muted: #A855F7;
+    --color-text-inverse: #FFFFFF;
+    --color-placeholder: #C4B5FD;
+  }
+}
+
+/* ===== SPACING SYSTEM (4px base, generous for Gen Z) ===== */
+:root {
+  --space-0: 0;
+  --space-1: 4px;    --space-2: 8px;    --space-3: 12px;
+  --space-4: 16px;   --space-5: 20px;   --space-6: 24px;
+  --space-7: 28px;   --space-8: 32px;   --space-9: 36px;
+  --space-10: 40px;  --space-12: 48px;  --space-14: 56px;
+  --space-16: 64px;  --space-20: 80px;  --space-24: 96px;
+  
+  /* Component-specific spacing */
+  --space-card: 24px;
+  --space-card-sm: 16px;
+  --space-section: 32px;
+  --space-section-lg: 48px;
+}
+
+/* ===== BORDER RADIUS - ROUNDED EVERYTHING ===== */
+:root {
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;        /* Default card radius */
+  --radius-xl: 32px;        /* Modal, bottom sheet */
+  --radius-2xl: 40px;       /* Hero elements */
+  --radius-full: 9999px;    /* Pills, avatars, chips */
+  --radius-organic: 24px 24px 8px 24px;  /* Playful asymmetric */
+}
+
+/* ===== SHADOWS & GLOWS - DEPTH & NEON ===== */
+:root {
+  /* Layered shadows */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-sm: 0 4px 8px -2px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.2);
+  --shadow-md: 0 12px 24px -4px rgba(0,0,0,0.35), 0 4px 8px -4px rgba(0,0,0,0.2);
+  --shadow-lg: 0 24px 48px -8px rgba(0,0,0,0.4), 0 8px 16px -8px rgba(0,0,0,0.25);
+  --shadow-xl: 0 40px 80px -12px rgba(0,0,0,0.45), 0 16px 24px -12px rgba(0,0,0,0.3);
+  
+  /* Neon glows (for primary actions, focus) */
+  --glow-primary: 0 0 24px rgba(124,58,237,0.4), 0 0 48px rgba(124,58,237,0.2);
+  --glow-pink: 0 0 24px rgba(236,72,153,0.4), 0 0 48px rgba(236,72,153,0.2);
+  --glow-cyan: 0 0 24px rgba(6,182,212,0.4), 0 0 48px rgba(6,182,212,0.2);
+  --glow-success: 0 0 24px rgba(16,185,129,0.4);
+  --glow-warning: 0 0 24px rgba(245,158,11,0.4);
+  --glow-danger: 0 0 24px rgba(239,68,68,0.4);
+  
+  /* Inner glows (for inputs, cards) */
+  --inner-glow: inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.1);
+  
+  /* Focus rings */
+  --focus-ring: 0 0 0 3px rgba(124,58,237,0.3), 0 0 20px rgba(124,58,237,0.2);
+  --focus-ring-pink: 0 0 0 3px rgba(236,72,153,0.3), 0 0 20px rgba(236,72,153,0.2);
+  --focus-ring-cyan: 0 0 0 3px rgba(6,182,212,0.3), 0 0 20px rgba(6,182,212,0.2);
+}
+
+/* ===== TYPOGRAPHY - VARIABLE FONTS ===== */
+:root {
+  /* Font families (load via @font-face in global.css) */
+  --font-display: "Space Grotesk", "Inter Variable", system-ui, sans-serif;
+  --font-ui: "Inter Variable", "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Fira Code", ui-monospace, monospace;
+  --font-playful: "Nunito Variable", "Quicksand", system-ui, sans-serif;
+  
+  /* Fluid type scale (clamp for responsive) */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.18vw, 0.75rem);       /* 11-12px */
+  --text-sm: clamp(0.8125rem, 0.77rem + 0.21vw, 0.875rem);       /* 13-14px */
+  --text-base: clamp(0.9375rem, 0.88rem + 0.28vw, 1rem);         /* 15-16px */
+  --text-lg: clamp(1.0625rem, 0.98rem + 0.41vw, 1.125rem);       /* 17-18px */
+  --text-xl: clamp(1.25rem, 1.14rem + 0.55vw, 1.375rem);         /* 20-22px */
+  --text-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.75rem);          /* 24-28px */
+  --text-3xl: clamp(2rem, 1.75rem + 1.25vw, 2.5rem);             /* 32-40px */
+  --text-4xl: clamp(2.5rem, 2.1rem + 2vw, 3.5rem);               /* 40-56px */
+  --text-5xl: clamp(3.5rem, 2.8rem + 3.5vw, 5rem);               /* 56-80px */
+  
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  
+  /* Font weights (variable font) */
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+}
+
+/* ===== Z-INDEX SCALE ===== */
+:root {
+  --z-tooltip: 100;
+  --z-dropdown: 200;
+  --z-sticky: 300;
+  --z-drawer: 800;
+  --z-drawer-backdrop: 790;
+  --z-modal-backdrop: 1000;
+  --z-modal: 1010;
+  --z-bottom-sheet: 1100;
+  --z-toast: 1200;
+  --z-loading: 1300;
+}
+
+/* ===== ANIMATION TOKENS - SPRING PHYSICS ===== */
+:root {
+  /* Spring curves */
+  --spring-gentle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  /* Durations */
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 350ms;
+  --duration-slower: 500ms;
+  
+  /* Stagger delays */
+  --stagger-base: 50ms;
+  --stagger-slow: 80ms;
+}
+
+/* ===== BREAKPOINTS ===== */
+:root {
+  --bp-sm: 320px;
+  --bp-md: 480px;
+  --bp-lg: 640px;
+  --bp-xl: 768px;
+  --bp-2xl: 1024px;
+  --bp-3xl: 1440px;
+}
+
+/* ===== CONTAINER WIDTHS ===== */
+:root {
+  --container-sm: 100%;
+  --container-md: 100%;
+  --container-lg: 100%;
+  --container-xl: 1200px;
+  --container-2xl: 1400px;
+  --container-3xl: 1600px;
+}

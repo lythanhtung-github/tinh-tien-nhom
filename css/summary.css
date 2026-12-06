@@ -1,0 +1,363 @@
+/* ============================================
+   SUMMARY.CSS - SUMMARY SPECIFIC STYLES
+   Summary cards, balance table, group totals
+   ============================================ */
+
+/* ===== SUMMARY CARDS GRID ===== */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 480px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .summary-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .summary-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ===== SUMMARY CARD ===== */
+.summary-card {
+  position: relative;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--card-gradient, var(--gradient-glass));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  overflow: hidden;
+  transition: all var(--duration-base) var(--spring-gentle);
+}
+
+.summary-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--duration-base);
+}
+
+.summary-card:hover::before { opacity: 1; }
+.summary-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+.summary-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-3);
+}
+
+.summary-card-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: rgba(255,255,255,0.8);
+  margin-bottom: var(--space-1);
+}
+
+.summary-card-value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: white;
+  line-height: var(--leading-tight);
+}
+
+.summary-card-count {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.6);
+  font-weight: var(--weight-medium);
+}
+
+/* Specific card gradients */
+.summary-card-total { --card-gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%); }
+.summary-card-positive { --card-gradient: linear-gradient(135deg, #10B981 0%, #06B6D4 100%); }
+.summary-card-negative { --card-gradient: linear-gradient(135deg, #EF4444 0%, #EC4899 100%); }
+.summary-card-neutral { --card-gradient: linear-gradient(135deg, #64748B 0%, #94A3B8 100%); }
+
+/* ===== BALANCE TABLE ===== */
+.balance-table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  background: var(--gradient-glass);
+  backdrop-filter: blur(20px);
+}
+
+.balance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.balance-table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-border);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.balance-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.balance-table tr:last-child td {
+  border-bottom: none;
+}
+
+.balance-table tr:hover td {
+  background: var(--color-surface);
+}
+
+.balance-table .member-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.member-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.balance-table .text-right {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+}
+
+.balance-positive { color: var(--color-success); font-weight: var(--weight-semibold); }
+.balance-negative { color: var(--color-danger); font-weight: var(--weight-semibold); }
+.balance-zero { color: var(--color-text-muted); }
+
+/* Sticky header on scroll */
+@media (max-width: 640px) {
+  .balance-table th,
+  .balance-table td {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-xs);
+  }
+}
+
+/* ===== GROUP TOTALS ===== */
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4);
+}
+
+.total-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--gradient-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.total-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.total-value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.total-item.balanced .total-value {
+  color: var(--color-success);
+}
+
+.total-item .total-value.negative {
+  color: var(--color-danger);
+}
+
+/* ===== MEMBER SUMMARY CARDS (Right Panel) ===== */
+.member-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--gradient-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.member-summary-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--member-gradient, var(--gradient-primary));
+}
+
+.member-summary-card.positive::before { background: var(--gradient-success); }
+.member-summary-card.negative::before { background: var(--gradient-danger); }
+.member-summary-card.zero::before { background: var(--gradient-neutral); }
+
+.summary-name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.summary-balance {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.summary-balance.positive { color: var(--color-success); }
+.summary-balance.negative { color: var(--color-danger); }
+.summary-balance.zero { color: var(--color-text-muted); }
+
+.summary-details {
+  display: flex;
+  gap: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.summary-details span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Right Panel Member Summary */
+.right-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--gradient-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.right-summary-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--member-gradient, var(--gradient-primary));
+}
+
+.right-summary-item.positive::before { background: var(--gradient-success); }
+.right-summary-item.negative::before { background: var(--gradient-danger); }
+.right-summary-item.zero::before { background: var(--gradient-neutral); }
+
+.right-summary-name {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.right-summary-balance {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.right-summary-balance.positive { color: var(--color-success); }
+.right-summary-balance.negative { color: var(--color-danger); }
+.right-summary-balance.zero { color: var(--color-text-muted); }
+
+/* ===== SUMMARY EMPTY STATES ===== */
+.summary-empty {
+  padding: var(--space-8);
+}
+
+.summary-empty .empty-icon {
+  font-size: 48px;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 640px) {
+  .summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .totals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .summary-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .totals-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .summary-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .totals-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .summary-card { break-inside: avoid; border: 1px solid #ccc; }
+  .summary-card { box-shadow: none; background: #fafafa !important; -webkit-print-color-adjust: exact; }
+  .balance-table { font-size: 11px; }
+  .member-summary-card { break-inside: avoid; }
