@@ -84,9 +84,9 @@ const MODAL = (function() {
       icon: '🗑️',
       isConfirm: true,
       renderConfirm: (modalData) => modalData.message,
-      confirmText: modalData?.confirmText || 'Xóa',
-      variant: modalData?.variant || 'danger',
-      onConfirm: modalData?.onConfirm
+      getConfirmText: (modalData) => modalData?.confirmText || 'Xóa',
+      getVariant: (modalData) => modalData?.variant || 'danger',
+      getOnConfirm: (modalData) => modalData?.onConfirm
     },
 
     // Settings modal
@@ -250,7 +250,7 @@ const MODAL = (function() {
         ${!config.isDetail && !config.isSync ? `
           <div class="modal-footer">
             <button class="btn btn-secondary" onclick="MODAL.close()">${config.cancelText || 'Hủy'}</button>
-            <button class="btn btn-primary ${config.variant || ''}" onclick="MODAL.handleSubmit()">${config.submitText || 'Lưu'}</button>
+            <button class="btn btn-primary ${config.getVariant ? config.getVariant(data) : (config.variant || '')}" onclick="MODAL.handleSubmit()">${config.submitText || 'Lưu'}</button>
           </div>
         ` : ''}
       </div>
@@ -361,13 +361,14 @@ const MODAL = (function() {
       `;
   }
 
-  function renderConfirm(config, data) {
-    return `
-      <div class="confirm-content ${config.variant || ''}">
-        <p class="confirm-message">${escapeHtml(data.message || 'Bạn có chắc chắn?')}</p>
-      </div>
-    `;
-  }
+function renderConfirm(config, data) {
+      const variant = config.getVariant ? config.getVariant(data) : (config.variant || '');
+      return `
+        <div class="confirm-content ${variant}">
+          <p class="confirm-message">${escapeHtml(data.message || 'Bạn có chắc chắn?')}</p>
+        </div>
+      `;
+    }
 
   function renderSyncStatus() {
     const status = STATE.ui.syncStatus;
@@ -497,8 +498,9 @@ const MODAL = (function() {
           close();
         }
       }
-    } else if (config.isConfirm && config.onConfirm) {
-      config.onConfirm();
+    } else if (config.isConfirm && config.getOnConfirm) {
+      const onConfirm = config.getOnConfirm(data);
+      if (onConfirm) onConfirm();
       close();
     }
   }
