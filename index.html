@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="css/expenses.css">
   <link rel="stylesheet" href="css/summary.css">
   <link rel="stylesheet" href="css/settlement.css">
-  <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -32,15 +31,34 @@
     <!-- App will be rendered here by JavaScript -->
   </div>
   
-  <!-- Config -->
+  <!-- Loading Screen (hiển thị ngay lập tức) -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <div class="loading-icon">💸</div>
+      </div>
+      <h1 class="loading-title">Expense Splitter</h1>
+      <p class="loading-subtitle">Gen Z Pop Finance</p>
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loading-text">Đang khởi tạo...</p>
+    </div>
+  </div>
+  
+  <!-- Config - Load first -->
   <script src="js/config.js"></script>
   
-  <!-- Core Modules -->
+  <!-- Core Modules (no dependencies) -->
   <script src="js/utils.js"></script>
   <script src="js/calculations.js"></script>
   <script src="js/validation.js"></script>
+  
+  <!-- Storage & Sync -->
   <script src="js/storage.js"></script>
   <script src="js/sync.js"></script>
+  
+  <!-- State Management -->
   <script src="js/state.js"></script>
   
   <!-- Feature Modules -->
@@ -50,14 +68,16 @@
   <script src="js/modules/settlement.js"></script>
   <script src="js/modules/export.js"></script>
   
-  <!-- UI Components -->
+  <!-- UI Components (must load before render.js and main.js) -->
   <script src="js/components/modal.js"></script>
   <script src="js/components/toast.js"></script>
   <script src="js/components/dropdown.js"></script>
   <script src="js/components/confirm.js"></script>
   
-  <!-- Main Render & App -->
+  <!-- Render Engine -->
   <script src="js/render.js"></script>
+  
+  <!-- Main App Entry Point (load last) -->
   <script src="js/main.js"></script>
 </body>
 </html>
